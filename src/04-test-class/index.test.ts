@@ -13,7 +13,12 @@ describe('BankAccount', () => {
   });
 
   test('should throw error when transferring more than balance', () => {
-    // Write your test here
+    const source = getBankAccount(100);
+    const target = getBankAccount(50);
+
+    expect(() => source.transfer(150, target)).toThrow(InsufficientFundsError);
+    expect(source.getBalance()).toBe(100);
+    expect(target.getBalance()).toBe(50);
   });
 
   test('should throw error when transferring to the same account', () => {
