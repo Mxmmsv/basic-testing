@@ -15,11 +15,7 @@ jest.mock('path', () => ({
   join: jest.fn(),
 }));
 
-import {
-  doStuffByTimeout,
-  doStuffByInterval,
-  readFileAsynchronously,
-} from '.';
+import { doStuffByTimeout, doStuffByInterval, readFileAsynchronously } from '.';
 
 describe('doStuffByTimeout', () => {
   beforeAll(() => {
@@ -96,7 +92,9 @@ describe('readFileAsynchronously', () => {
 
   test('should return null if file does not exist', async () => {
     const mockedJoin = join as jest.MockedFunction<typeof join>;
-    const mockedExistsSync = existsSync as jest.MockedFunction<typeof existsSync>;
+    const mockedExistsSync = existsSync as jest.MockedFunction<
+      typeof existsSync
+    >;
     mockedJoin.mockReturnValue('missing-file');
     mockedExistsSync.mockReturnValue(false);
 
@@ -105,7 +103,9 @@ describe('readFileAsynchronously', () => {
 
   test('should return file content if file exists', async () => {
     const mockedJoin = join as jest.MockedFunction<typeof join>;
-    const mockedExistsSync = existsSync as jest.MockedFunction<typeof existsSync>;
+    const mockedExistsSync = existsSync as jest.MockedFunction<
+      typeof existsSync
+    >;
     const mockedReadFile = readFile as jest.MockedFunction<typeof readFile>;
     mockedJoin.mockReturnValue('existing-file');
     mockedExistsSync.mockReturnValue(true);

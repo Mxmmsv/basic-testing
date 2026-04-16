@@ -75,7 +75,9 @@ describe('BankAccount', () => {
 
   test('should set new balance if fetchBalance returned number', async () => {
     const account = getBankAccount(10);
-    const fetchBalanceMock = jest.spyOn(account, 'fetchBalance').mockResolvedValue(77);
+    const fetchBalanceMock = jest
+      .spyOn(account, 'fetchBalance')
+      .mockResolvedValue(77);
 
     await account.synchronizeBalance();
 
@@ -85,7 +87,9 @@ describe('BankAccount', () => {
 
   test('should throw SynchronizationFailedError if fetchBalance returned null', async () => {
     const account = getBankAccount(10);
-    const fetchBalanceMock = jest.spyOn(account, 'fetchBalance').mockResolvedValue(null);
+    const fetchBalanceMock = jest
+      .spyOn(account, 'fetchBalance')
+      .mockResolvedValue(null);
 
     await expect(account.synchronizeBalance()).rejects.toThrow(
       SynchronizationFailedError,
