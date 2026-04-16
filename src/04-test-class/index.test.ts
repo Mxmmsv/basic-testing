@@ -33,7 +33,10 @@ describe('BankAccount', () => {
   });
 
   test('should deposit money', () => {
-    // Write your test here
+    const account = getBankAccount(100);
+
+    expect(account.deposit(40)).toBe(account);
+    expect(account.getBalance()).toBe(140);
   });
 
   test('should withdraw money', () => {
