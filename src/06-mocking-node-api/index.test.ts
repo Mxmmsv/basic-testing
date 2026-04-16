@@ -50,7 +50,13 @@ describe('doStuffByInterval', () => {
   });
 
   test('should call callback multiple times after multiple intervals', () => {
-    // Write your test here
+    const callback = jest.fn();
+
+    doStuffByInterval(callback, 250);
+
+    jest.advanceTimersByTime(750);
+
+    expect(callback).toHaveBeenCalledTimes(3);
   });
 });
 
