@@ -18,6 +18,17 @@ describe('generateLinkedList', () => {
   });
 
   test('should generate linked list from values 2', () => {
-    // Write your test here
+    expect(generateLinkedList(['foo', 'bar'])).toMatchInlineSnapshot(`
+      {
+        "next": {
+          "next": {
+            "next": null,
+            "value": null,
+          },
+          "value": "bar",
+        },
+        "value": "foo",
+      }
+    `);
   });
 });
