@@ -1,4 +1,8 @@
-import { getBankAccount, InsufficientFundsError } from '.';
+import {
+  getBankAccount,
+  InsufficientFundsError,
+  TransferFailedError,
+} from '.';
 
 describe('BankAccount', () => {
   test('should create account with initial balance', () => {
@@ -22,7 +26,10 @@ describe('BankAccount', () => {
   });
 
   test('should throw error when transferring to the same account', () => {
-    // Write your test here
+    const account = getBankAccount(100);
+
+    expect(() => account.transfer(10, account)).toThrow(TransferFailedError);
+    expect(account.getBalance()).toBe(100);
   });
 
   test('should deposit money', () => {
