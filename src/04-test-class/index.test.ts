@@ -1,6 +1,7 @@
 import {
   getBankAccount,
   InsufficientFundsError,
+  SynchronizationFailedError,
   TransferFailedError,
 } from '.';
 import { random } from 'lodash';
@@ -83,6 +84,13 @@ describe('BankAccount', () => {
   });
 
   test('should throw SynchronizationFailedError if fetchBalance returned null', async () => {
-    // Write your tests here
+    const account = getBankAccount(10);
+    const fetchBalanceMock = jest.spyOn(account, 'fetchBalance').mockResolvedValue(null);
+
+    await expect(account.synchronizeBalance()).rejects.toThrow(
+      SynchronizationFailedError,
+    );
+    expect(fetchBalanceMock).toHaveBeenCalledTimes(1);
+    expect(account.getBalance()).toBe(10);
   });
 });
