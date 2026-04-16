@@ -36,7 +36,11 @@ describe('throttledGetDataFromApi', () => {
   });
 
   test('should perform request to correct provided url', async () => {
-    // Write your test here
+    getMock.mockResolvedValue({ data: { ok: true } });
+
+    await throttledGetDataFromApi('/comments/1');
+
+    expect(getMock).toHaveBeenCalledWith('/comments/1');
   });
 
   test('should return response data', async () => {
