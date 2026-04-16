@@ -1,3 +1,4 @@
+import { existsSync } from 'fs';
 import { join } from 'path';
 
 jest.mock('fs', () => ({
@@ -93,7 +94,12 @@ describe('readFileAsynchronously', () => {
   });
 
   test('should return null if file does not exist', async () => {
-    // Write your test here
+    const mockedJoin = join as jest.MockedFunction<typeof join>;
+    const mockedExistsSync = existsSync as jest.MockedFunction<typeof existsSync>;
+    mockedJoin.mockReturnValue('missing-file');
+    mockedExistsSync.mockReturnValue(false);
+
+    await expect(readFileAsynchronously('missing.txt')).resolves.toBeNull();
   });
 
   test('should return file content if file exists', async () => {
