@@ -1,9 +1,10 @@
-// Uncomment the code below and write your tests
-// import { simpleCalculator, Action } from './index';
+import { simpleCalculator, Action } from './index';
 
 describe('simpleCalculator tests', () => {
   test('should add two numbers', () => {
-    // Write your test here
+    expect(
+      simpleCalculator({ a: 7, b: 5, action: Action.Add }),
+    ).toBe(12);
   });
 
   test('should subtract two numbers', () => {
