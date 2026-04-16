@@ -1,4 +1,23 @@
-import { doStuffByTimeout, doStuffByInterval } from '.';
+import { join } from 'path';
+
+jest.mock('fs', () => ({
+  existsSync: jest.fn(() => false),
+}));
+
+jest.mock('fs/promises', () => ({
+  readFile: jest.fn(),
+}));
+
+jest.mock('path', () => ({
+  ...jest.requireActual<typeof import('path')>('path'),
+  join: jest.fn(),
+}));
+
+import {
+  doStuffByTimeout,
+  doStuffByInterval,
+  readFileAsynchronously,
+} from '.';
 
 describe('doStuffByTimeout', () => {
   beforeAll(() => {
@@ -62,7 +81,15 @@ describe('doStuffByInterval', () => {
 
 describe('readFileAsynchronously', () => {
   test('should call join with pathToFile', async () => {
-    // Write your test here
+    const mockedJoin = join as jest.MockedFunction<typeof join>;
+    mockedJoin.mockReturnValue('virtual-path');
+
+    await readFileAsynchronously('file.txt');
+
+    expect(mockedJoin).toHaveBeenCalledWith(
+      expect.stringContaining('06-mocking-node-api'),
+      'file.txt',
+    );
   });
 
   test('should return null if file does not exist', async () => {
