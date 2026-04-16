@@ -20,7 +20,9 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should divide two numbers', () => {
-    // Write your test here
+    expect(
+      simpleCalculator({ a: 20, b: 5, action: Action.Divide }),
+    ).toBe(4);
   });
 
   test('should exponentiate two numbers', () => {
