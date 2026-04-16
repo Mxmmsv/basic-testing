@@ -3,6 +3,12 @@ import {
   InsufficientFundsError,
   TransferFailedError,
 } from '.';
+import { random } from 'lodash';
+
+jest.mock('lodash', () => ({
+  ...jest.requireActual<typeof import('lodash')>('lodash'),
+  random: jest.fn(),
+}));
 
 describe('BankAccount', () => {
   test('should create account with initial balance', () => {
@@ -56,7 +62,14 @@ describe('BankAccount', () => {
   });
 
   test('fetchBalance should return number in case if request did not failed', async () => {
-    // Write your tests here
+    const mockedRandom = random as jest.MockedFunction<typeof random>;
+    mockedRandom.mockReturnValueOnce(64).mockReturnValueOnce(1);
+
+    const account = getBankAccount(0);
+
+    await expect(account.fetchBalance()).resolves.toBe(64);
+    expect(mockedRandom).toHaveBeenNthCalledWith(1, 0, 100, false);
+    expect(mockedRandom).toHaveBeenNthCalledWith(2, 0, 1, false);
   });
 
   test('should set new balance if fetchBalance returned number', async () => {
