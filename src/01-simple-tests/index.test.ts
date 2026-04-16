@@ -14,7 +14,9 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should multiply two numbers', () => {
-    // Write your test here
+    expect(
+      simpleCalculator({ a: 7, b: 5, action: Action.Multiply }),
+    ).toBe(35);
   });
 
   test('should divide two numbers', () => {
