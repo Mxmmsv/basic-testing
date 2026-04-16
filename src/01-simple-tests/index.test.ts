@@ -32,7 +32,7 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should return null for invalid action', () => {
-    // Write your test here
+    expect(simpleCalculator({ a: 2, b: 5, action: '%' })).toBeNull();
   });
 
   test('should return null for invalid arguments', () => {
