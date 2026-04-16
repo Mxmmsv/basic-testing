@@ -26,7 +26,9 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should exponentiate two numbers', () => {
-    // Write your test here
+    expect(
+      simpleCalculator({ a: 2, b: 5, action: Action.Exponentiate }),
+    ).toBe(32);
   });
 
   test('should return null for invalid action', () => {
