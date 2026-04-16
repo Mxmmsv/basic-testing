@@ -44,6 +44,11 @@ describe('throttledGetDataFromApi', () => {
   });
 
   test('should return response data', async () => {
-    // Write your test here
+    getMock.mockResolvedValue({ data: { id: 1, title: 'post' } });
+
+    await expect(throttledGetDataFromApi('/posts/1')).resolves.toEqual({
+      id: 1,
+      title: 'post',
+    });
   });
 });
