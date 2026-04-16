@@ -1,4 +1,4 @@
-import { doStuffByTimeout } from '.';
+import { doStuffByTimeout, doStuffByInterval } from '.';
 
 describe('doStuffByTimeout', () => {
   beforeAll(() => {
@@ -41,7 +41,12 @@ describe('doStuffByInterval', () => {
   });
 
   test('should set interval with provided callback and timeout', () => {
-    // Write your test here
+    const callback = jest.fn();
+    const intervalSpy = jest.spyOn(global, 'setInterval');
+
+    doStuffByInterval(callback, 250);
+
+    expect(intervalSpy).toHaveBeenCalledWith(callback, 250);
   });
 
   test('should call callback multiple times after multiple intervals', () => {
