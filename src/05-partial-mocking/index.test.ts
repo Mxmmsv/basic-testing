@@ -1,4 +1,4 @@
-import { mockOne, mockTwo, mockThree } from './index';
+import { mockOne, mockTwo, mockThree, unmockedFunction } from './index';
 
 jest.mock('./index', () => {
   const originalModule = jest.requireActual<typeof import('./index')>('./index');
@@ -27,6 +27,10 @@ describe('partial mocking', () => {
   });
 
   test('unmockedFunction should log into console', () => {
-    // Write your test here
+    const logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+
+    unmockedFunction();
+
+    expect(logSpy).toHaveBeenCalledWith('I am not mocked');
   });
 });
