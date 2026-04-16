@@ -1,4 +1,4 @@
-import { resolveValue } from './index';
+import { resolveValue, throwError } from './index';
 
 describe('resolveValue', () => {
   test('should resolve provided value', async () => {
@@ -8,7 +8,7 @@ describe('resolveValue', () => {
 
 describe('throwError', () => {
   test('should throw error with provided message', () => {
-    // Write your test here
+    expect(() => throwError('Kaboom!')).toThrow('Kaboom!');
   });
 
   test('should throw error with default message if message is not provided', () => {
