@@ -47,7 +47,12 @@ describe('BankAccount', () => {
   });
 
   test('should transfer money', () => {
-    // Write your test here
+    const source = getBankAccount(100);
+    const target = getBankAccount(30);
+
+    expect(source.transfer(40, target)).toBe(source);
+    expect(source.getBalance()).toBe(60);
+    expect(target.getBalance()).toBe(70);
   });
 
   test('fetchBalance should return number in case if request did not failed', async () => {
