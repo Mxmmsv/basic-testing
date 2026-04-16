@@ -36,6 +36,6 @@ describe('simpleCalculator tests', () => {
   });
 
   test('should return null for invalid arguments', () => {
-    // Write your test here
+    expect(simpleCalculator({ a: '2', b: 5, action: Action.Add })).toBeNull();
   });
 });
